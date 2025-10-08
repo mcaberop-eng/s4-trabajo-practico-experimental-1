@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería Get- Gestión de Pedidos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2ede6;
+            color: #333;
+            margin: 30px;
+        }
+        h1 {
+            color: #5a3d1e;
+            text-align: center;
+        }
+        h3 {
+            color: #5a3d1e;
+        }
+        .boton {
+            background-color: #8b5e3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        .boton:hover {
+            background-color: #a06b44;
+        }
+        #lista, #resultado {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            width: 60%;
+        }
+    </style>
+</head>
+<body>
+    <h1>☕ Cafetería Get - Gestión de Pedidos</h1>
+
+    <h3>Productos disponibles</h3>
+    <button class="boton" onclick="agregarPedido('Café americano', 2)">Café americano - $2</button>
+    <button class="boton" onclick="agregarPedido('Cappuccino', 3)">Cappuccino - $3</button>
+    <button class="boton" onclick="agregarPedido('Sánduche de pollo', 4)">Sánduche de pollo - $4</button>
+    <button class="boton" onclick="agregarPedido('Cheesecake', 3.5)">Cheesecake - $3.5</button>
+    <button class="boton" onclick="agregarPedido('Jugo natural', 2.5)">Jugo natural - $2.5</button>
+
+    <br><br>
+    <button class="boton" onclick="calcularTotal()">💰 Calcular total</button>
+
+    <h3>Pedidos realizados</h3>
+    <div id="lista"></div>
+
+    <h3>Resultados</h3>
+    <div id="resultado"></div>
+
+    <script>
+        // Vectores para guardar los pedidos y precios
+        let pedidos = [];
+        let precios = [];
+
+        // Función para agregar producto al pedido
+        function agregarPedido(nombre, precio) {
+            pedidos.push(nombre);
+            precios.push(precio);
+            mostrarPedidos();
+        }
+
+        // Mostrar la lista de productos pedidos
+        function mostrarPedidos() {
+            let texto = "";
+            for (let i = 0; i < pedidos.length; i++) {
+                texto += (i + 1) + ". " + pedidos[i] + " - $" + precios[i] + "<br>";
+            }
+            document.getElementById("lista").innerHTML = texto;
+        }
+
+        // Calcular total, cantidad y producto más pedido
+        function calcularTotal() {
+            if (pedidos.length === 0) {
+                document.getElementById("resultado").innerHTML = "No hay pedidos aún.";
+                return;
+            }
+
+            let total = 0;
+            for (let i = 0; i < precios.length; i++) {
+                total += precios[i];
+            }
+
+            let cantidad = pedidos.length;
+
+            // Contar cuántas veces se pidió cada producto
+            let conteo = {};
+            for (let i = 0; i < pedidos.length; i++) {
+                let producto = pedidos[i];
+                if (conteo[producto]) {
+                    conteo[producto]++;
+                } else {
+                    conteo[producto] = 1;
+                }
+            }
+
+            // Buscar el producto más pedido
+            let masPedido = "";
+            let max = 0;
+            for (let p in conteo) {
+                if (conteo[p] > max) {
+                    max = conteo[p];
+                    masPedido = p;
+                }
+            }
+
+            // Mostrar resultados
+            let resultado = "";
+            resultado += "<b>Total de productos:</b> " + cantidad + "<br>";
+            resultado += "<b>Total a pagar:</b> $" + total.toFixed(2) + "<br>";
+            resultado += "<b>Producto más pedido:</b> " + masPedido + "<br>";
+
+            document.getElementById("resultado").innerHTML = resultado;
+        }
+    </script>
+</body>
+</html>
